@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="https://jakarta.ee/xml/ns/jakartaee" xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd" version="6.0">
+  <display-name>TKA101_C_myMaven1</display-name>
+  <welcome-file-list>
+    <welcome-file>index.html</welcome-file>
+    <welcome-file>index.htm</welcome-file>
+    <welcome-file>index.jsp</welcome-file>
+    <welcome-file>index.xhtml</welcome-file>
+    <welcome-file>default.html</welcome-file>
+    <welcome-file>default.htm</welcome-file>
+    <welcome-file>default.jsp</welcome-file>
+    <welcome-file>default.xhtml</welcome-file>
+  </welcome-file-list>
+  
+<!--   引用一個外部資源 -->
+  <resource-ref> 
+<!--  給工程師看的備註  -->
+ 	  <description>DB Connection</description>
+<!--  向伺服器領取連線，與JNDIDAO的lookup("java:comp/env/jdbc/test1")	test1要一樣   -->
+      <res-ref-name>jdbc/test1</res-ref-name>
+<!-- 告訴伺服器，我借來的這個東西是什麼「型態」。這裡指定它是 DataSource（連線池物件）       -->
+      <res-type>jakarta.sql.DataSource</res-type>
+<!--  Container 指的就是 Tomcat 伺服器帳密由Tomcat管理而不是寫死在程式裡      -->
+      <res-auth>Container</res-auth>
+  </resource-ref>
+  
+</web-app>
